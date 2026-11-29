@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1811'/%3E%3Cpath d='M6 23c5-1 8-4 10-8s5-6 10-7' fill='none' stroke='%23e8ba72' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='8' r='2.6' fill='%23f5d47b'/%3E%3C/svg%3E">
+<meta property="og:title" content="AfterMath: Predicting 3D World Motion from Human and Robot Actions">
+<meta property="og:type" content="website">
+<title>AfterMath</title>
+<meta name="description" content="AfterMath predicts how points in a scene will move in 3D, given one image, its 3D pointmap, and the intended motion of a human hand or a robot arm.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/diagrams/method.css">
+<link rel="stylesheet" href="css/diagrams/charts.css">
+<link rel="stylesheet" href="css/diagrams/counterfactual.css">
+<link rel="stylesheet" href="css/diagrams/downstream.css">
+<link rel="stylesheet" href="css/diagrams/results.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="backdrop" aria-hidden="true">
+    <video muted loop playsinline preload="none" tabindex="-1" data-backdrop></video>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="AfterMath, back to top">AfterMath</a>
+      <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Sections">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Sections">
+        <a href="#abstract">Abstract</a>
+        <a href="#task">Task</a>
+        <a href="#results">Results</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#downstream">Real robot</a>
+        <a href="#method">Method</a>
+        <a href="#numbers">Numbers</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <div class="hero" id="top">
+      <div class="hero-text">
+        <h1 data-title>After<em>Math</em></h1>
+        <p class="subtitle" data-subtitle>Predicting 3D World Motion from Human and Robot Actions</p>
+        <ul class="authors" data-authors>
+          <li>Suyu Ye<sup>*</sup></li>
+          <li>Yash Jangir<sup>*</sup></li>
+          <li>Tianmin Shu</li>
+          <li>Homanga Bharadhwaj</li>
+        </ul>
+        <p class="affil"><span data-affiliation>Johns Hopkins University</span><small data-equal-note>* Equal contribution</small></p>
+        <div class="links" data-links>
+          <span class="pill soon">Paper <small>soon</small></span>
+          <span class="pill soon">arXiv <small>soon</small></span>
+          <span class="pill soon">Code <small>soon</small></span>
+          <a class="pill" href="#citation">BibTeX</a>
+        </div>
+      </div>
+
+      <figure class="hero-film">
+        <div class="film-fit">
+          <div class="film-frame glow">
+            <video controls muted loop playsinline preload="none" data-teaser-video hidden
+                   aria-label="AfterMath film: validation and OOD clips as 3D point clouds with the predicted object motion drawn as tracks, then the method, comparisons, results, counterfactuals and robot experiments"></video>
+            <div class="pending" data-teaser-pending><b>Film</b><span>Coming soon</span></div>
+          </div>
+        </div>
+        <figcaption>Validation and OOD clips. Hand and robot motion observed; object tracks predicted.</figcaption>
+      </figure>
+    </div>
+
+    <section id="abstract" class="abstract">
+      <h2>Abstract</h2>
+      <div class="prose" data-abstract>
+        <p>Anticipating how the world will respond to our actions is a central aspect of physical intelligence. We study this problem through action-conditioned 3D point trajectory prediction: given an initial image, its 3D pointmap, and a sequence of intended human or robot motions, we predict how points in the scene will move. We present AfterMath, which repurposes a pretrained video diffusion backbone to forecast these trajectories in a single forward pass, without iterative denoising. We represent actions through the 3D surface geometry of human hands and robot arms, providing a common geometric input across embodiments. To predict the motion of objects over time, we jointly predict point displacement, velocity, and acceleration, with motion-aware supervision and consistency constraints among these predictions. We evaluate this formulation on human interaction videos and demonstrations from five robot embodiments. On out-of-distribution human and robot evaluations, AfterMath improves dynamics quality (DQS) by 29% and 32%, respectively, over state-of-the-art (SOTA) methods. It also reaches comparable dynamics quality with 4.6&times; fewer training epochs on the human benchmark. Finally, we translate human gestures performed without an object into predicted object trajectories that guide robot execution across five real-world manipulation tasks.</p>
+      </div>
+    </section>
+
+    <section id="task">
+      <div class="section-head">
+        <div><h2 data-heading="task">The task</h2></div>
+        <div class="lead" data-body="task"><p>One frame and one action in, 3D tracks out.</p></div>
+      </div>
+      <ul class="io" aria-label="Inputs and output">
+        <li class="card">
+          <span class="panel-label">First frame</span>
+          <p>One image and its 3D pointmap.</p>
+        </li>
+        <li class="card">
+          <span class="panel-label second">Action &middot; observed</span>
+          <p>Hand or robot motion, as 3D geometry.</p>
+        </li>
+        <li class="join" aria-label="AfterMath, one forward pass"><span>AfterMath</span></li>
+        <li class="card out">
+          <span class="panel-label accent">Prediction &middot; 3D tracks</span>
+          <p>Where each point of the scene goes.</p>
+        </li>
+      </ul>
+      <div class="card viewer-card">
+        <div class="bar">
+          <div class="group" role="group" aria-label="Scene" data-scene-picker hidden></div>
+          <p class="meta" data-viewer-hint hidden>Drag to rotate</p>
+        </div>
+        <div class="viewer-stage" data-viewer-stage>
+          <div class="viewer-mount" data-viewer></div>
+          <div class="pending" data-viewer-pending><b>Interactive 3D scene</b><span data-viewer-pending-text>Coming soon</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="section-head">
+        <div><h2 data-heading="results">Results in 3D</h2></div>
+        <div class="lead" data-body="results"><p>Validation and OOD clips, seen from new viewpoints.</p></div>
+      </div>
+      <div class="card gallery-card">
+        <div class="bar">
+          <div class="segmented" role="tablist" aria-label="Clips" data-gallery-tabs>
+            <button type="button" role="tab" id="tab-ood-human" data-group="ood-human" aria-selected="true" aria-controls="gallery-panel">OOD Human</button>
+            <button type="button" role="tab" id="tab-ood-robot" data-group="ood-robot" aria-selected="false" aria-controls="gallery-panel" tabindex="-1">OOD Robot</button>
+            <button type="button" role="tab" id="tab-human-val" data-group="human-val" aria-selected="false" aria-controls="gallery-panel" tabindex="-1">Human validation</button>
+            <button type="button" role="tab" id="tab-robot-val" data-group="robot-val" aria-selected="false" aria-controls="gallery-panel" tabindex="-1">Robot validation</button>
+          </div>
+          <ul class="legend" aria-label="Colours">
+            <li><span class="key accent"></span>Predicted</li>
+            <li><span class="key second"></span>Observed action</li>
+            <li><span class="ramp" aria-hidden="true"></span>Track time</li>
+          </ul>
+        </div>
+        <div class="gallery" id="gallery-panel" role="tabpanel" aria-labelledby="tab-ood-human" data-gallery>
+          <div class="pending"><b>Result clips</b><span>Coming soon</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="section-head">
+        <div><h2 data-heading="comparison">Comparison</h2></div>
+        <div class="lead" data-body="comparison"><p>Same clip, same query points, every method.</p></div>
+      </div>
+      <div class="card compare" data-compare hidden>
+        <div class="bar">
+          <div class="group" role="group" aria-label="Clip" data-compare-picker hidden></div>
+          <p class="meta">Selected validation and OOD clips. Averages are in the tables.</p>
+        </div>
+        <div class="compare-panels" data-compare-panels></div>
+        <div class="bar foot">
+          <button class="chip" id="compare-play" type="button" data-compare-play aria-pressed="true">Pause</button>
+          <input class="scrub" id="compare-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the clip" data-compare-scrub>
+          <ul class="legend" aria-label="Colours">
+            <li><span class="key accent"></span>AfterMath</li>
+            <li><span class="key slate"></span>Baselines</li>
+            <li><span class="key second"></span>Reference (teacher tracks)</li>
+          </ul>
+        </div>
+      </div>
+      <div data-compare-fallback>
+        <figure class="figure" data-figure="baseline_qualitative">
+          <div class="pending"><b>Qualitative comparison</b><span>Coming soon</span></div>
+          <figcaption hidden></figcaption>
+        </figure>
+        <div class="tables block-gap" data-table>
+          <div class="pending"><b>Results table</b><span>Coming soon</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="counterfactual">
+      <div class="section-head">
+        <div><h2 data-heading="counterfactual">Same scene, different action</h2></div>
+        <div class="lead" data-body="counterfactual"><p>Only the action changes. The prediction follows it.</p></div>
+      </div>
+      <figure class="figure" data-figure="counterfactual">
+        <div class="pending"><b>Counterfactual actions</b><span>Coming soon</span></div>
+        <figcaption hidden></figcaption>
+      </figure>
+    </section>
+
+    <section id="downstream">
+      <div class="section-head">
+        <div><h2 data-heading="downstream">From gesture to robot</h2></div>
+        <div class="lead" data-body="downstream"><p>A gesture without an object, turned into robot motion.</p></div>
+      </div>
+      <figure class="figure" data-figure="downstream">
+        <div class="pending"><b>Gesture to robot</b><span>Coming soon</span></div>
+        <figcaption hidden></figcaption>
+      </figure>
+    </section>
+
+    <section id="method">
+      <div class="section-head">
+        <div><h2 data-heading="method">Method</h2></div>
+        <div class="lead" data-body="method"><p>One forward pass of a pretrained video backbone.</p></div>
+      </div>
+      <figure class="figure" data-figure="arch">
+        <div class="pending"><b>Architecture</b><span>Coming soon</span></div>
+        <figcaption hidden></figcaption>
+      </figure>
+      <div class="clips3" aria-label="The clips in the diagram">
+        <figure>
+          <figcaption class="panel-label">Pointmap</figcaption>
+          <div class="frame"><video controls muted loop playsinline preload="none" poster="assets/diagrams/method/pointmap.jpg" data-src="assets/diagrams/method/pointmap.mp4" data-autoplay="1" data-plain aria-label="The first-frame point cloud, turning"></video></div>
+        </figure>
+        <figure>
+          <figcaption class="panel-label second">Hand motion &middot; observed</figcaption>
+          <div class="frame"><video controls muted loop playsinline preload="none" poster="assets/diagrams/method/hand.jpg" data-src="assets/diagrams/method/hand.mp4" data-autoplay="1" data-plain aria-label="The observed hand motion"></video></div>
+        </figure>
+        <figure class="ours">
+          <figcaption class="panel-label accent">Tracks &middot; predicted</figcaption>
+          <div class="frame"><video controls muted loop playsinline preload="none" poster="assets/diagrams/method/tracks.jpg" data-src="assets/diagrams/method/tracks.mp4" data-autoplay="1" data-plain aria-label="The predicted object tracks drawing over the scene"></video></div>
+        </figure>
+      </div>
+      <ul class="steps" data-steps>
+        <li><h3>Scene as a pointmap</h3><p>The first image and its 3D pointmap.</p></li>
+        <li><h3>Actions as geometry</h3><p>Hands and robot arms as 3D surfaces.</p></li>
+        <li><h3>One forward pass</h3><p>No iterative denoising.</p></li>
+        <li><h3>Displacement, velocity, acceleration</h3><p>Predicted jointly, kept consistent.</p></li>
+      </ul>
+    </section>
+
+    <section id="data">
+      <div class="section-head">
+        <div><h2 data-heading="data">Data</h2></div>
+        <div class="lead" data-body="data"><p>Four human datasets and five robot datasets.</p></div>
+      </div>
+      <figure class="figure" data-figure="dataset">
+        <div class="pending"><b>Datasets</b><span>Coming soon</span></div>
+        <figcaption hidden></figcaption>
+      </figure>
+    </section>
+
+    <section id="numbers">
+      <div class="section-head">
+        <div><h2 data-heading="numbers">Results in numbers</h2></div>
+        <div class="lead" data-body="numbers"><p>Out-of-distribution human and robot evaluations.</p></div>
+      </div>
+      <ul class="highlights" data-highlights hidden></ul>
+      <div class="tables" data-table="all">
+        <div class="pending"><b>Results table</b><span>Coming soon</span></div>
+      </div>
+      <figure class="figure block-gap" data-figure="scaling" hidden>
+        <div class="pending"><b>Training efficiency</b><span>Coming soon</span></div>
+        <figcaption hidden></figcaption>
+      </figure>
+    </section>
+
+    <section id="limitations">
+      <div class="section-head">
+        <div><h2 data-heading="limitations">Limitations</h2></div>
+        <div class="lead" data-body="limitations" hidden></div>
+      </div>
+      <ul class="limits" data-limits hidden></ul>
+      <div class="pending" data-limits-pending><b>Limitations</b><span>Coming soon</span></div>
+    </section>
+
+    <section id="citation">
+      <div class="section-head">
+        <div><h2>Citation</h2></div>
+      </div>
+      <div class="card cite">
+        <button class="copy" id="copy-bibtex" type="button" data-copy>Copy</button>
+        <pre id="bibtex" data-bibtex tabindex="0">@misc{ye2026aftermath,
+  title  = {AfterMath: Predicting 3D World Motion from Human and Robot Actions},
+  author = {Ye, Suyu and Jangir, Yash and Shu, Tianmin and Bharadhwaj, Homanga},
+  year   = {2026}
+}</pre>
+      </div>
+      <p class="note" data-copy-status role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>AfterMath &middot; Johns Hopkins University</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/media.js"></script>
+<script src="js/media-compare.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/viewer3d.js"></script>
+<script src="js/site.js"></script>
+<script src="js/diagrams/method.js"></script>
+<script src="js/diagrams/charts.js"></script>
+<script src="js/diagrams/counterfactual.js"></script>
+<script src="js/diagrams/downstream.js"></script>
+<script src="js/diagrams/results.js"></script>
+<script src="js/diagrams/mount.js"></script>
+</body>
+</html>

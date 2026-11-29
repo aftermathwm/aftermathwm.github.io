@@ -1,0 +1,155 @@
+:root {
+  --amd-chart-pw: #859ed4; --amd-chart-uni: #7e7269;
+  --amd-chart-d1: #ac7a50; --amd-chart-d2: #a8d9b1; --amd-chart-d3: #6588b6; --amd-chart-d4: #d79eb8;
+  --amd-chart-d5: #82b3e5; --amd-chart-d6: #b8c683; --amd-chart-d7: #9683bf; --amd-chart-d8: #84decf; --amd-chart-d9: #bf7b6a;
+}
+
+.amd-chart-root {
+  position: relative; display: grid; gap: clamp(14px, 2vw, 22px); min-width: 0;
+  padding: clamp(14px, 2.4vw, 26px); border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font-family: var(--sans); text-align: left;
+}
+.amd-chart-root [hidden] { display: none !important; }
+.amd-chart-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; min-width: 0; }
+.amd-chart-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.amd-chart-btn {
+  min-height: 32px; padding: 0 13px; border-radius: 6px; border: 1px solid var(--line-strong);
+  background: transparent; color: var(--ink-dim); font-size: 13px; line-height: 1;
+}
+.amd-chart-btn:hover { color: var(--ink); border-color: var(--ink-dim); }
+.amd-chart-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg-br); }
+.amd-chart-note { margin: 0; max-width: 86ch; color: var(--ink-faint); font-size: 13px; line-height: 1.55; }
+.amd-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.amd-chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; color: var(--ink-dim); font-size: 13.5px; }
+.amd-chart-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.amd-chart-sample { flex: none; overflow: visible; }
+.amd-chart-sample-line { fill: none; stroke-width: 2.25; }
+.amd-chart-bandkey { flex: none; width: 22px; height: 10px; border-radius: 3px; background: var(--ink-faint); opacity: 0.3; }
+
+.amd-chart-s-ours { stroke: var(--accent); }
+.amd-chart-s-pw { stroke: var(--amd-chart-pw); }
+.amd-chart-s-uni { stroke: var(--amd-chart-uni); }
+.amd-chart-s-stat { stroke: var(--ink-faint); }
+.amd-chart-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: butt; }
+.amd-chart-line.amd-chart-s-ours { stroke-width: 2.6; stroke-linecap: round; }
+
+.amd-chart-line.amd-chart-s-pw, .amd-chart-sample-line.amd-chart-s-pw { stroke-dasharray: 13 3.5; }
+.amd-chart-line.amd-chart-s-uni, .amd-chart-sample-line.amd-chart-s-uni { stroke-dasharray: 4.5 4; }
+.amd-chart-sample-line.amd-chart-s-stat, .amd-chart-ref { stroke-dasharray: 1.5 4.5; stroke-linecap: round; }
+.amd-chart-ref { stroke: var(--ink-faint); stroke-width: 1.5; fill: none; }
+.amd-chart-band { stroke: none; fill-opacity: 0.15; }
+.amd-chart-band.amd-chart-s-ours { stroke: none; fill: var(--accent); fill-opacity: 0.2; }
+.amd-chart-band.amd-chart-s-pw { stroke: none; fill: var(--amd-chart-pw); }
+.amd-chart-band.amd-chart-s-uni { stroke: none; fill: var(--amd-chart-uni); }
+.amd-chart-enddot, .amd-chart-mark { stroke: var(--surface); stroke-width: 2; }
+.amd-chart-enddot.amd-chart-s-ours, .amd-chart-mark.amd-chart-s-ours { fill: var(--accent); stroke: var(--surface); }
+.amd-chart-enddot.amd-chart-s-pw, .amd-chart-mark.amd-chart-s-pw { fill: var(--amd-chart-pw); stroke: var(--surface); }
+.amd-chart-enddot.amd-chart-s-uni, .amd-chart-mark.amd-chart-s-uni { fill: var(--amd-chart-uni); stroke: var(--surface); }
+
+.amd-chart-panels { display: grid; gap: 18px 30px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); min-width: 0; }
+.amd-chart-panel { min-width: 0; }
+.amd-chart-title { margin: 0 0 8px; color: var(--ink); font: 600 15px/1.3 var(--sans); letter-spacing: 0; }
+.amd-chart-title span { margin-left: 6px; color: var(--ink-faint); font-weight: 400; font-size: 13px; }
+.amd-chart-plot { position: relative; border-radius: 10px; touch-action: pan-y; }
+.amd-chart-grid { stroke: var(--line); stroke-width: 1; fill: none; }
+.amd-chart-grid-x { stroke-opacity: 0.55; }
+.amd-chart-axis { stroke: var(--line-strong); stroke-width: 1; fill: none; }
+.amd-chart-tick { fill: var(--ink-faint); font: 400 11.5px var(--sans); font-variant-numeric: tabular-nums; }
+.amd-chart-axis-title { fill: var(--ink-dim); font: 400 12px var(--sans); }
+.amd-chart-endlabel { fill: var(--ink); font: 500 12px var(--sans); }
+.amd-chart-arrow { stroke: var(--ink-dim); stroke-width: 1.4; fill: none; }
+.amd-chart-arrowhead { fill: var(--ink-dim); stroke: none; }
+.amd-chart-note-text { fill: var(--ink); font: 500 12.5px var(--sans); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.amd-chart-ends, .amd-chart-note-g { transition: opacity 0.35s ease; }
+.amd-chart-drawing .amd-chart-ends, .amd-chart-drawing .amd-chart-note-g { opacity: 0; }
+.amd-chart-cross { stroke: var(--ink-dim); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+.amd-chart-hit { fill: transparent; stroke: none; cursor: crosshair; }
+@media (max-width: 560px) {
+  .amd-chart-tick { font-size: 15px; }
+  .amd-chart-axis-title, .amd-chart-endlabel { font-size: 15.5px; }
+  .amd-chart-note-text { font-size: 16px; }
+}
+
+.amd-chart-tip {
+  position: absolute; top: 6px; z-index: 3; display: grid; gap: 4px; min-width: 150px; max-width: min(250px, 80%);
+  padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--raised);
+  box-shadow: var(--shadow); color: var(--ink); font-size: 12.5px; line-height: 1.35; pointer-events: none;
+}
+.amd-chart-tip-float { top: 0; }
+.amd-chart-tip-head { font-weight: 600; }
+.amd-chart-tip-row { display: flex; align-items: center; gap: 9px; color: var(--ink-dim); }
+.amd-chart-tip-row > span { flex: 1 1 auto; min-width: 0; }
+.amd-chart-tip-row b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.amd-chart-tip-row i { min-width: 3.6em; color: var(--ink-faint); font-style: normal; font-variant-numeric: tabular-nums; text-align: right; }
+.amd-chart-tip-row i:empty { min-width: 0; }
+
+.amd-chart-tablewrap { overflow-x: auto; min-width: 0; }
+.amd-chart-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.amd-chart-table caption { caption-side: top; padding-bottom: 10px; color: var(--ink-dim); text-align: left; }
+.amd-chart-table th, .amd-chart-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.amd-chart-table thead th { color: var(--ink-dim); font-weight: 500; }
+.amd-chart-table th[scope="row"], .amd-chart-table td:first-child, .amd-chart-table thead th:first-child { text-align: left; }
+.amd-chart-table th[scope="row"] { color: var(--ink); font-weight: 500; }
+.amd-chart-table th[scope="colgroup"] { text-align: center; }
+.amd-chart-total th, .amd-chart-total td { color: var(--ink); font-weight: 600; }
+
+.amd-chart-summary { margin: 0; min-width: 0; color: var(--ink-dim); font-size: 15px; line-height: 1.4; }
+.amd-chart-summary b { margin-right: 5px; color: var(--ink); font: 400 28px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.amd-chart-groups { display: grid; gap: clamp(18px, 3vw, 34px); min-width: 0; }
+.amd-chart-group { display: grid; align-items: center; gap: 16px 28px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.amd-chart-group + .amd-chart-group { padding-top: clamp(18px, 3vw, 34px); border-top: 1px solid var(--line); }
+.amd-chart-donut { width: 100%; max-width: 230px; margin-inline: auto; }
+.amd-chart-preview { display: grid; gap: 8px; min-width: 0; max-width: 420px; }
+@media (min-width: 620px) {
+  .amd-chart-group { grid-template-columns: minmax(170px, 220px) minmax(0, 1fr); }
+  .amd-chart-preview { grid-column: 1 / -1; }
+}
+@media (min-width: 980px) {
+  .amd-chart-group { grid-template-columns: 220px minmax(0, 1fr) minmax(240px, 300px); }
+  .amd-chart-preview { grid-column: auto; }
+  .amd-chart-noclips .amd-chart-group { grid-template-columns: 220px minmax(0, 1fr); }
+}
+.amd-chart-noclips .amd-chart-preview { display: none; }
+
+.amd-chart-track { stroke: var(--well); }
+.amd-chart-seg { stroke: none; cursor: pointer; outline: none; transition: opacity 0.2s ease; }
+.amd-chart-seg:focus-visible { stroke: var(--ink); stroke-width: 2; }
+.amd-chart-dim .amd-chart-seg:not(.amd-chart-on) { opacity: 0.38; }
+.amd-chart-c1 { fill: var(--amd-chart-d1); background-color: var(--amd-chart-d1); }
+.amd-chart-c2 { fill: var(--amd-chart-d2); background-color: var(--amd-chart-d2); }
+.amd-chart-c3 { fill: var(--amd-chart-d3); background-color: var(--amd-chart-d3); }
+.amd-chart-c4 { fill: var(--amd-chart-d4); background-color: var(--amd-chart-d4); }
+.amd-chart-c5 { fill: var(--amd-chart-d5); background-color: var(--amd-chart-d5); }
+.amd-chart-c6 { fill: var(--amd-chart-d6); background-color: var(--amd-chart-d6); }
+.amd-chart-c7 { fill: var(--amd-chart-d7); background-color: var(--amd-chart-d7); }
+.amd-chart-c8 { fill: var(--amd-chart-d8); background-color: var(--amd-chart-d8); }
+.amd-chart-c9 { fill: var(--amd-chart-d9); background-color: var(--amd-chart-d9); }
+.amd-chart-center-title { fill: var(--ink-dim); font: 500 14px var(--sans); letter-spacing: 0.04em; }
+.amd-chart-center-num { fill: var(--ink); font: 400 35px var(--serif); font-variant-numeric: tabular-nums; }
+.amd-chart-center-unit { fill: var(--ink-faint); font: 400 13px var(--sans); }
+
+.amd-chart-rows { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.amd-chart-row {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 3.9em; align-items: center; gap: 10px; width: 100%;
+  padding: 7px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font-size: 15px; line-height: 1.3; text-align: left;
+}
+.amd-chart-row:hover, .amd-chart-row.amd-chart-on { background: var(--raised); }
+.amd-chart-row[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.amd-chart-swatch { width: 12px; height: 12px; border-radius: 3px; }
+.amd-chart-name { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.amd-chart-emb { margin-left: 4px; color: var(--ink-faint); font-size: 13.5px; font-style: italic; font-weight: 400; }
+.amd-chart-count { font-variant-numeric: tabular-nums; text-align: right; }
+.amd-chart-share { color: var(--ink-faint); font-size: 13.5px; font-variant-numeric: tabular-nums; text-align: right; }
+
+.amd-chart-frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; border-radius: var(--radius-media); border: 1px solid var(--line); background: var(--stage); }
+.amd-chart-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.amd-chart-plate { position: absolute; inset: 0; display: grid; place-content: center; gap: 4px; padding: 12px; background: var(--well); text-align: center; }
+.amd-chart-plate b { color: var(--ink); font: 400 34px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.amd-chart-plate span { color: var(--ink-dim); font-size: 13px; }
+.amd-chart-cap { margin: 0; color: var(--ink-faint); font-size: 13px; line-height: 1.45; }
+.amd-chart-cap b { color: var(--ink-dim); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .amd-chart-seg, .amd-chart-ends, .amd-chart-note-g { transition: none; }
+}

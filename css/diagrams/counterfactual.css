@@ -1,0 +1,94 @@
+.amd-cf {
+  --amd-cf-cols: 3;
+  --amd-cf-ar: 20 / 19;
+  display: grid; gap: 16px; min-width: 0;
+  color: var(--ink, #f5f0e3); font-family: var(--sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+}
+.amd-cf [hidden] { display: none !important; }
+.amd-cf button { font: inherit; cursor: pointer; }
+.amd-cf button:focus-visible, .amd-cf input:focus-visible { outline: 2px solid var(--accent, #e8ba72); outline-offset: 3px; }
+
+.amd-cf-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.amd-cf-first {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 14px 4px 4px;
+  border-radius: 8px; border: 1px solid var(--line-strong, #50473f); background: var(--surface, #271f17);
+  color: var(--ink, #f5f0e3); font-size: 13.5px; font-weight: 500; text-align: left;
+}
+.amd-cf-first:hover { border-color: var(--ink-dim, #b7b0a3); }
+.amd-cf-first img { flex: none; display: block; width: 38px; height: 36px; border-radius: 5px; object-fit: cover; background: var(--well, #0e0a07); }
+.amd-cf-first span { display: grid; line-height: 1.25; }
+.amd-cf-first small { color: var(--ink-faint, #969083); font-size: 11.5px; font-weight: 400; }
+.amd-cf-group { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; min-width: 0; }
+.amd-cf-kicker { color: var(--ink-faint, #969083); font: 600 10.5px/1.3 var(--sans, sans-serif); letter-spacing: 0.12em; text-transform: uppercase; margin-right: 2px; }
+.amd-cf-chip {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 1px; border-radius: 0;
+  border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-dim, #b7b0a3);
+  font-size: 13.5px; font-weight: 500; white-space: nowrap;
+}
+.amd-cf-chip:hover { color: var(--ink, #f5f0e3); }
+.amd-cf-chip[aria-pressed="true"] { color: var(--ink, #f5f0e3); border-bottom-color: var(--accent, #e8ba72); }
+.amd-cf-swatch { flex: none; width: 14px; height: 3px; background: var(--amd-cf-hand, var(--second, #93bbd3)); }
+
+.amd-cf-stage { display: grid; gap: 14px; grid-template-columns: repeat(var(--amd-cf-cols), minmax(0, 1fr)); align-items: start; }
+.amd-cf-panel { display: grid; gap: 9px; margin: 0; min-width: 0; }
+.amd-cf-head { display: grid; gap: 3px; align-content: start; min-width: 0; }
+.amd-cf-title { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.amd-cf-sub { color: var(--ink-dim, #b7b0a3); font-size: 13px; line-height: 1.4; }
+.amd-cf-keys { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ink-dim, #b7b0a3); font-size: 13px; line-height: 1.4; }
+.amd-cf-keys span { display: inline-flex; align-items: center; gap: 6px; }
+.amd-cf-frame {
+  position: relative; overflow: hidden; aspect-ratio: var(--amd-cf-ar); max-width: 100%;
+  border-radius: var(--radius-media, 12px); background: var(--well, #0e0a07); box-shadow: 0 0 0 1px var(--line, #342c24);
+}
+.amd-cf-panel.amd-cf-pred .amd-cf-frame { box-shadow: 0 0 0 1px var(--line-strong, #50473f); }
+.amd-cf-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--well, #0e0a07); }
+.amd-cf-tag {
+  position: absolute; left: 12px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px;
+  color: #f5f0e3; text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 8px rgba(0, 0, 0, 0.85);
+  font: 600 10px/1.3 var(--sans, sans-serif); letter-spacing: 0.12em; text-transform: uppercase; pointer-events: none;
+}
+.amd-cf-ramp { flex: none; width: 30px; height: 3px; box-shadow: 0 0 6px rgba(0, 0, 0, 0.8); background: linear-gradient(90deg, #af624f, #e69b54, #f5d47b); }
+
+.amd-cf-controls {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 14px; padding: 12px 14px;
+  border-radius: var(--radius, 18px); border: 1px solid var(--line, #342c24); background: var(--surface, #271f17);
+}
+.amd-cf-play {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 78px; min-height: 36px; padding: 0 16px;
+  border-radius: 6px; border: 1px solid var(--line-strong, #50473f); background: var(--bg, #18110a); color: var(--ink, #f5f0e3);
+  font-size: 13.5px; font-weight: 500;
+}
+.amd-cf-play:hover { border-color: var(--ink-dim, #b7b0a3); }
+.amd-cf-timeline { position: relative; display: flex; align-items: center; min-width: 0; height: 30px; }
+.amd-cf-range { position: relative; z-index: 1; width: 100%; margin: 0; background: transparent; accent-color: var(--accent, #e8ba72); cursor: pointer; }
+.amd-cf-ticks { position: absolute; left: 8px; right: 8px; top: 50%; height: 0; pointer-events: none; }
+.amd-cf-tick { position: absolute; top: -11px; width: 2px; height: 22px; margin-left: -1px; border-radius: 1px; background: var(--line-strong, #50473f); }
+.amd-cf-tick.amd-cf-done { background: var(--accent, #e8ba72); }
+.amd-cf-steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.amd-cf-steps li { min-width: 0; }
+.amd-cf-step {
+  display: block; width: 100%; padding: 8px 2px 2px; border: 0; border-top: 2px solid var(--line-strong, #50473f); border-radius: 0;
+  background: transparent; color: var(--ink-faint, #969083); font-size: 12.5px; font-weight: 500; line-height: 1.3; text-align: left;
+}
+.amd-cf-step:hover { color: var(--ink, #f5f0e3); }
+.amd-cf-step.amd-cf-done { border-top-color: var(--accent, #e8ba72); color: var(--ink-dim, #b7b0a3); }
+.amd-cf-step[aria-current="step"] { border-top-color: var(--accent-strong, #f8d39a); color: var(--ink, #f5f0e3); font-weight: 600; }
+
+.amd-cf-note { margin: 0; max-width: 80ch; color: var(--ink-faint, #969083); font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 1040px) {
+  .amd-cf-stage[data-cols="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 759px) {
+  .amd-cf-stage, .amd-cf-stage[data-cols="4"] { grid-template-columns: minmax(0, 1fr); }
+  .amd-cf-frame { max-height: 78vh; }
+  .amd-cf-controls {
+    position: sticky; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 2; padding: 10px 12px;
+    box-shadow: var(--shadow, 0 24px 60px -32px rgba(0, 0, 0, 0.7));
+  }
+  .amd-cf-step { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amd-cf * { transition: none !important; }
+}

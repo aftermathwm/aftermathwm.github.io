@@ -1,0 +1,84 @@
+.amd-ds { display: grid; gap: 16px; min-width: 0; }
+
+.amd-ds-tasks { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+.amd-ds-task {
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 1px; border-radius: 0;
+  border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-dim);
+  font: 500 13.5px/1.2 var(--sans); white-space: nowrap; cursor: pointer;
+}
+.amd-ds-task:hover { color: var(--ink); }
+.amd-ds-task[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.amd-ds-task:focus-visible, .amd-ds-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.amd-ds-panels { display: grid; gap: 14px 22px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.amd-ds-panel { position: relative; display: grid; gap: 10px; align-content: start; margin: 0; min-width: 0; }
+.amd-ds-frame {
+  position: relative; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; border-radius: var(--radius-media);
+  background: var(--stage, var(--well)); box-shadow: 0 0 0 1px var(--line-strong);
+}
+.amd-ds-panel-prediction .amd-ds-frame { box-shadow: 0 0 0 1.5px var(--accent); }
+.amd-ds-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.amd-ds-panel + .amd-ds-panel::before {
+  content: ""; position: absolute; left: -15px; top: calc((100% - 62px) / 2); width: 7px; height: 7px;
+  border-top: 1.5px solid var(--ink-faint); border-right: 1.5px solid var(--ink-faint); transform: rotate(45deg);
+}
+
+.amd-ds-cap { display: grid; gap: 5px; min-width: 0; }
+.amd-ds-label {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%;
+  color: var(--ink); font: 600 10.5px/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.amd-ds-mark { flex: none; width: 14px; height: 3px; background: var(--ink-faint); }
+.amd-ds-mark-second { background: var(--second); }
+.amd-ds-mark-accent { background: var(--accent); }
+.amd-ds-sub { color: var(--ink-dim); font: 400 13.5px/1.45 var(--sans); max-width: 44ch; }
+
+.amd-ds-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 16px; }
+.amd-ds-play {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 76px; min-height: 38px; padding: 0 16px;
+  border-radius: 6px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+  font: 500 14px/1 var(--sans); cursor: pointer;
+}
+.amd-ds-play:hover { border-color: var(--ink-dim); }
+
+.amd-ds-scrub { position: relative; height: 28px; min-width: 0; }
+.amd-ds-track {
+  position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px;
+  background: var(--line-strong); overflow: hidden;
+}
+.amd-ds-seg { position: absolute; top: 0; bottom: 0; }
+.amd-ds-seg-motion { background: var(--accent); }
+.amd-ds-seg-exchange { background: var(--second); opacity: 0.75; }
+.amd-ds-head {
+  position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: var(--ink); box-shadow: 0 0 0 3px var(--bg); pointer-events: none;
+}
+
+.amd-ds-range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer;
+  -webkit-appearance: none; appearance: none; background: transparent; touch-action: pan-y;
+}
+.amd-ds-scrub:focus-within .amd-ds-head { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+.amd-ds-phase {
+  color: var(--ink-dim); font: 500 13px/1.3 var(--sans); min-width: 15.5em; text-align: right; font-variant-numeric: tabular-nums;
+}
+
+.amd-ds-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: -4px 0 0; padding: 0; list-style: none; color: var(--ink-dim); font: 400 13px/1.4 var(--sans); }
+.amd-ds-key li { display: inline-flex; align-items: center; gap: 8px; }
+.amd-ds-swatch { flex: none; width: 16px; height: 3px; background: var(--line-strong); }
+.amd-ds-swatch-motion { background: var(--accent); }
+.amd-ds-swatch-exchange { background: var(--second); opacity: 0.75; }
+.amd-ds-note { margin: 0; color: var(--ink-faint); font: 400 13px/1.5 var(--sans); max-width: 86ch; }
+
+@media (max-width: 760px) {
+  .amd-ds-panels { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .amd-ds-panel + .amd-ds-panel::before { left: 50%; top: -15px; margin-left: -4px; transform: rotate(135deg); }
+  .amd-ds-bar { grid-template-columns: auto minmax(0, 1fr); }
+  .amd-ds-phase { grid-column: 1 / -1; min-width: 0; text-align: left; }
+  .amd-ds-sub { max-width: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .amd-ds-task, .amd-ds-play { transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease; }
+}

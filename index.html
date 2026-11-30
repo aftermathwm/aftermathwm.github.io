@@ -33,7 +33,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Sections">
-        <a href="#abstract">Abstract</a>
         <a href="#task">Task</a>
         <a href="#results">Results</a>
         <a href="#comparison">Comparison</a>
@@ -69,26 +68,18 @@
           <span class="pill soon">Code <small>soon</small></span>
           <a class="pill" href="#citation">BibTeX</a>
         </div>
+        <p class="hero-summary" data-tldr>Given a single RGB view and the planned motion of a human hand or robot arm, AfterMath predicts dense 3D trajectories for points throughout the scene.</p>
       </div>
 
       <figure class="hero-film">
-        <div class="film-fit">
-          <div class="film-frame glow">
-            <video controls muted loop playsinline preload="none" data-teaser-video hidden
-                   aria-label="AfterMath film: validation and OOD clips as 3D point clouds with the predicted object motion drawn as tracks, then the method, comparisons, results, counterfactuals and robot experiments"></video>
-            <div class="pending" data-teaser-pending><b>Film</b><span>Coming soon</span></div>
-          </div>
+        <div class="film-frame glow">
+          <video controls muted loop playsinline preload="none" data-teaser-video hidden
+                 aria-label="AfterMath film: validation and OOD clips as 3D point clouds with the predicted object motion drawn as tracks, then the method, comparisons, results, counterfactuals and robot experiments"></video>
+          <div class="pending" data-teaser-pending><b>Film</b><span>Coming soon</span></div>
         </div>
         <figcaption>Validation and OOD clips. Hand and robot motion observed; object tracks predicted.</figcaption>
       </figure>
     </div>
-
-    <section id="abstract" class="abstract">
-      <h2>Abstract</h2>
-      <div class="prose" data-abstract>
-        <p>Anticipating how the world will respond to our actions is a central aspect of physical intelligence. We study this problem through action-conditioned 3D point trajectory prediction: given an initial image, its 3D pointmap, and a sequence of intended human or robot motions, we predict how points in the scene will move. We present AfterMath, which repurposes a pretrained video diffusion backbone to forecast these trajectories in a single forward pass, without iterative denoising. We represent actions through the 3D surface geometry of human hands and robot arms, providing a common geometric input across embodiments. To predict the motion of objects over time, we jointly predict point displacement, velocity, and acceleration, with motion-aware supervision and consistency constraints among these predictions. We evaluate this formulation on human interaction videos and demonstrations from five robot embodiments. On out-of-distribution human and robot evaluations, AfterMath improves dynamics quality (DQS) by 29% and 32%, respectively, over state-of-the-art (SOTA) methods. It also reaches comparable dynamics quality with 4.6&times; fewer training epochs on the human benchmark. Finally, we translate human gestures performed without an object into predicted object trajectories that guide robot execution across five real-world manipulation tasks.</p>
-      </div>
-    </section>
 
     <section id="task">
       <div class="section-head">

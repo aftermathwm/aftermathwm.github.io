@@ -133,6 +133,8 @@
     }
     if (isText(C.subtitle) && subtitle) { subtitle.textContent = C.subtitle.replace(/\*/g, ""); }
     if (isText(C.title) && eyebrow) { eyebrow.textContent = C.title.replace(/\*/g, ""); }
+    var summary = $("[data-tldr]");
+    if (summary && isText(C.tldr)) { summary.textContent = C.tldr; }
     var authors = $("[data-authors]");
     if (authors && Array.isArray(C.authors) && C.authors.length) {
       authors.textContent = "";
@@ -208,9 +210,6 @@
   }
 
   function fillText() {
-    var abs = $("[data-abstract]");
-    if (abs && isText(C.abstract)) { setParagraphs(abs, C.abstract); }
-
     var S = C.sections || {};
     $$("[data-heading]").forEach(function (h) {
       var s = S[h.dataset.heading];

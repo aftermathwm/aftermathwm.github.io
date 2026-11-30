@@ -35,8 +35,7 @@ window.AFTERMATH_CONTENT = {
       "href": null
     }
   ],
-  "tldr": "AfterMath predicts 3D point motion from one image and a planned action.",
-  "abstract": "Anticipating how the world will respond to our actions is a central aspect of physical intelligence. We study this problem through action-conditioned 3D point trajectory prediction: given an initial image, its 3D pointmap, and a sequence of intended human or robot motions, we predict how points in the scene will move. We present AfterMath, which repurposes a pretrained video diffusion backbone to forecast these trajectories in a single forward pass, without iterative denoising. We represent actions through the 3D surface geometry of human hands and robot arms, providing a common geometric input across embodiments. To predict the motion of objects over time, we jointly predict point displacement, velocity, and acceleration, with motion-aware supervision and consistency constraints among these predictions. We evaluate this formulation on human interaction videos and demonstrations from five robot embodiments. On out-of-distribution human and robot evaluations, AfterMath improves dynamics quality (DQS) by 29% and 32%, respectively, over state-of-the-art (SOTA) methods. It also reaches comparable dynamics quality with 4.6× fewer training epochs on the human benchmark. Finally, we translate human gestures performed without an object into predicted object trajectories that guide robot execution across five real-world manipulation tasks.",
+  "tldr": "Given a single RGB view and the planned motion of a human hand or robot arm, AfterMath predicts dense 3D trajectories for points throughout the scene.",
   "sections": {
     "task": {
       "heading": "The task",

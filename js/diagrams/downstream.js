@@ -70,6 +70,7 @@
       var fig = el("figure", "amd-ds-panel amd-ds-panel-" + p.key);
       var frame = el("div", "amd-ds-frame");
       var v = document.createElement("video");
+      v.setAttribute("loading", "lazy");
       v.muted = true;
       v.defaultMuted = true;
       v.loop = true;

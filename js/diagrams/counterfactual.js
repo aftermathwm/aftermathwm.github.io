@@ -58,6 +58,7 @@
     var firstBtn = button("amd-cf-first");
     var firstImg = make("img");
     firstImg.alt = "";
+    firstImg.loading = "lazy";
     firstImg.decoding = "async";
     var firstText = make("span");
     var firstLine = make("b", null, "Same first frame");
@@ -252,6 +253,7 @@
 
     function makeVideo(src, poster, label, sc) {
       var v = document.createElement("video");
+      v.setAttribute("loading", "lazy");
       v.muted = true;
       v.defaultMuted = true;
       v.setAttribute("muted", "");

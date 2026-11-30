@@ -62,6 +62,7 @@
 
   function loadVideo(v) {
     if (v.getAttribute("src") || !v.dataset.src) { return; }
+    if (v.dataset.poster) { v.poster = v.dataset.poster; }
     var small = v.dataset.srcSmall;
     v.src = (small && window.innerWidth <= 720) ? small : v.dataset.src;
   }
@@ -94,7 +95,7 @@
   }
 
   function videoFigure(label, base, tone) {
-    var v = el("video", { controls: true, muted: true, loop: true, playsinline: true, preload: "none", poster: base + ".jpg",
+    var v = el("video", { controls: true, muted: true, loop: true, playsinline: true, preload: "none", "data-poster": base + ".jpg",
                           "data-src": base + ".mp4", "data-autoplay": "1", "aria-label": label });
     var fig = el("figure", {}, [el("figcaption", { "class": "panel-label" + (tone ? " " + tone : ""), text: label }), el("div", { "class": "frame" }, [v])]);
     v.addEventListener("error", function () { fig.hidden = true; });
@@ -346,7 +347,7 @@
           return;
         }
         var v = el("video", { muted: true, loop: true, playsinline: true, preload: "none", "data-src": it.src, "data-autoplay": "1",
-                              poster: isText(it.poster) ? it.poster : null, "aria-label": name + ": 3D point cloud with predicted tracks" });
+                              "data-poster": isText(it.poster) ? it.poster : null, "aria-label": name + ": 3D point cloud with predicted tracks" });
         var frame = el("div", { "class": "frame" }, [v]);
         panel.appendChild(el("figure", { "class": "clip" }, [frame, cap]));
         watchVideo(v);
@@ -404,7 +405,7 @@
       each(function (v) { if (playing && inView) { playQuietly(v); } else { v.pause(); } });
       if (playBtn) { playBtn.textContent = playing ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", playing ? "true" : "false"); }
     }
-    function loadAll() { loaded = true; each(function (v) { if (!v.getAttribute("src")) { v.src = v.dataset.src; } }); }
+    function loadAll() { loaded = true; each(loadVideo); }
 
     function show(i) {
       each(function (v) { v.pause(); v.removeAttribute("src"); v.load(); });
@@ -414,7 +415,7 @@
         if (!p || !isText(p.src)) { return; }
         var label = isText(p.label) ? p.label : "";
         var v = el("video", { muted: true, loop: true, playsinline: true, preload: "auto", "data-src": p.src, "aria-label": label || "Clip",
-                              poster: isText(p.poster) ? p.poster : null });
+                              "data-poster": isText(p.poster) ? p.poster : null });
         v.muted = true;
         videos.push(v);
         panels.appendChild(el("figure", { "class": /aftermath|\bours\b/i.test(label) ? "ours" : "" },

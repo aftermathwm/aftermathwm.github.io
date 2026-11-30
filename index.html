@@ -9,7 +9,10 @@
 <meta property="og:type" content="website">
 <title>AfterMath</title>
 <meta name="description" content="AfterMath predicts how points in a scene will move in 3D, given one image, its 3D pointmap, and the intended motion of a human hand or a robot arm.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="preload" as="image" href="assets/posters/teaser.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"></noscript>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/diagrams/method.css">
 <link rel="stylesheet" href="css/diagrams/charts.css">
@@ -204,15 +207,15 @@
       <div class="clips3" aria-label="The clips in the diagram">
         <figure>
           <figcaption class="panel-label">Pointmap</figcaption>
-          <div class="frame"><video controls muted loop playsinline preload="none" poster="assets/diagrams/method/pointmap.jpg" data-src="assets/diagrams/method/pointmap.mp4" data-autoplay="1" data-plain aria-label="The first-frame point cloud, turning"></video></div>
+          <div class="frame"><video controls muted loop playsinline preload="none" loading="lazy" poster="assets/diagrams/method/pointmap.jpg" data-src="assets/diagrams/method/pointmap.mp4" data-autoplay="1" data-plain aria-label="The first-frame point cloud, turning"></video></div>
         </figure>
         <figure>
           <figcaption class="panel-label second">Hand motion &middot; observed</figcaption>
-          <div class="frame"><video controls muted loop playsinline preload="none" poster="assets/diagrams/method/hand.jpg" data-src="assets/diagrams/method/hand.mp4" data-autoplay="1" data-plain aria-label="The observed hand motion"></video></div>
+          <div class="frame"><video controls muted loop playsinline preload="none" loading="lazy" poster="assets/diagrams/method/hand.jpg" data-src="assets/diagrams/method/hand.mp4" data-autoplay="1" data-plain aria-label="The observed hand motion"></video></div>
         </figure>
         <figure class="ours">
           <figcaption class="panel-label accent">Tracks &middot; predicted</figcaption>
-          <div class="frame"><video controls muted loop playsinline preload="none" poster="assets/diagrams/method/tracks.jpg" data-src="assets/diagrams/method/tracks.mp4" data-autoplay="1" data-plain aria-label="The predicted object tracks drawing over the scene"></video></div>
+          <div class="frame"><video controls muted loop playsinline preload="none" loading="lazy" poster="assets/diagrams/method/tracks.jpg" data-src="assets/diagrams/method/tracks.mp4" data-autoplay="1" data-plain aria-label="The predicted object tracks drawing over the scene"></video></div>
         </figure>
       </div>
       <ul class="steps" data-steps>
@@ -277,7 +280,7 @@
       <div class="section-head">
         <div><h2>Acknowledgements</h2></div>
       </div>
-      <p class="ack"><img src="assets/logos/aws.svg" alt="AWS" width="54" height="32"><span>Trained with Trainium</span></p>
+      <p class="ack"><img loading="lazy" src="assets/logos/aws.svg" alt="AWS" width="54" height="32"><span>Trained with Trainium</span></p>
     </section>
 
   </main>
@@ -290,17 +293,17 @@
   </footer>
 </div>
 
-<script src="js/content.js"></script>
-<script src="js/media.js"></script>
-<script src="js/media-compare.js"></script>
-<script src="js/scenes.js"></script>
-<script src="js/viewer3d.js"></script>
-<script src="js/site.js"></script>
-<script src="js/diagrams/method.js"></script>
-<script src="js/diagrams/charts.js"></script>
-<script src="js/diagrams/counterfactual.js"></script>
-<script src="js/diagrams/downstream.js"></script>
-<script src="js/diagrams/results.js"></script>
-<script src="js/diagrams/mount.js"></script>
+<script defer src="js/content.js"></script>
+<script defer src="js/media.js"></script>
+<script defer src="js/media-compare.js"></script>
+<script defer src="js/scenes.js"></script>
+<script defer src="js/viewer3d.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/diagrams/method.js"></script>
+<script defer src="js/diagrams/charts.js"></script>
+<script defer src="js/diagrams/counterfactual.js"></script>
+<script defer src="js/diagrams/downstream.js"></script>
+<script defer src="js/diagrams/results.js"></script>
+<script defer src="js/diagrams/mount.js"></script>
 </body>
 </html>

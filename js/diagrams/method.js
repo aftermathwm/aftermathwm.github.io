@@ -85,6 +85,7 @@
         v.muted = true; v.loop = true; v.playsInline = true;
         v.setAttribute("muted", ""); v.setAttribute("loop", ""); v.setAttribute("playsinline", "");
         v.setAttribute("preload", "none");
+        v.setAttribute("loading", "lazy");
         v.setAttribute("poster", BASE + key + ".jpg");
         v.setAttribute("data-src", BASE + key + ".mp4");
         v.setAttribute("aria-label", alt);

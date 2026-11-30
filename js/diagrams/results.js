@@ -12,10 +12,13 @@
     return parent;
   }
   function usable(T) { return T && Array.isArray(T.columns) && T.columns.length > 1 && Array.isArray(T.rows) && T.rows.length; }
-  function display(name) {
-    if (/^ours\b/i.test(name)) { return /mse/i.test(name) ? "AfterMath (MSE)" : "AfterMath"; }
-    return name;
-  }
+  var modelGroups = {
+    "AfterMath (Joint)": "joint",
+    "AfterMath (Human-only)": "specialist",
+    "AfterMath (Robot-only)": "specialist",
+    "AfterMath (MSE)": "mse"
+  };
+
   function niceMax(v) {
     var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10)), m = v / p;
     var steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
@@ -29,8 +32,8 @@
       return { label: s.replace(/\s*[↑↓]\s*$/, ""), lower: s.indexOf("↓") >= 0 };
     });
     var rows = T.rows.map(function (r) {
-      var name = String(r[0]);
-      return { name: name, label: display(name), ours: /^ours\b/i.test(name), main: /^ours\b/i.test(name) && !/mse/i.test(name),
+      var label = String(r[0]);
+      return { label: label, group: modelGroups[label] || "baseline",
                text: r.slice(1).map(String), v: r.slice(1).map(Number) };
     });
     var notes = String(T.note || "").split(/\.\s+|\.$/).filter(function (s) { return s && !/bold|underlin/i.test(s); });
@@ -51,10 +54,10 @@
 
     var root = el("div", "amd-chart-root amd-res-root");
     var legend = add(el("ul", "amd-chart-legend"),
-      add(el("li"), el("span", "amd-res-key amd-res-key-ours"), el("span", null, "AfterMath")),
-      tables.some(function (B) { return B.rows.some(function (r) { return r.ours && !r.main; }); })
-        ? add(el("li"), el("span", "amd-res-key amd-res-key-variant"), el("span", null, "AfterMath, MSE loss only")) : null,
-      add(el("li"), el("span", "amd-res-key amd-res-key-base"), el("span", null, "Baselines")));
+      add(el("li"), el("span", "amd-res-key amd-res-key-joint"), el("span", null, "AfterMath (Joint)")),
+      add(el("li"), el("span", "amd-res-key amd-res-key-specialist"), el("span", null, "AfterMath (single-domain)")),
+      add(el("li"), el("span", "amd-res-key amd-res-key-mse"), el("span", null, "AfterMath (MSE)")),
+      add(el("li"), el("span", "amd-res-key"), el("span", null, "Baselines")));
     var tools = el("div", "amd-chart-tools");
     var group = el("div", "amd-res-metrics");
     group.setAttribute("role", "group");
@@ -82,7 +85,7 @@
       var list = el("div", "amd-res-rows");
       list.setAttribute("role", "list");
       var rows = B.rows.map(function (r) {
-        var row = el("div", "amd-res-row" + (r.main ? " amd-res-ours" : r.ours ? " amd-res-variant" : ""));
+        var row = el("div", "amd-res-row amd-res-" + r.group);
         row.setAttribute("role", "listitem");
         row.tabIndex = 0;
         var bar = el("span", "amd-res-bar"), val = el("span", "amd-res-val");
@@ -135,16 +138,23 @@
           x.row.setAttribute("aria-label", x.r.label + ": " + m.label + " " + x.r.text[sel]);
         });
 
-        var ours = null, best = null;
+        var joint = null, bestBaseline = null;
         V.rows.forEach(function (x) {
-          if (x.r.main) { ours = x.r.v[sel]; }
-          else if (!x.r.ours && isFinite(x.r.v[sel])) { best = best === null ? x.r.v[sel] : (m.lower ? Math.min(best, x.r.v[sel]) : Math.max(best, x.r.v[sel])); }
+          var r = x.r, score = r.v[sel];
+          if (r.group === "joint") { joint = score; }
+          if (r.group === "baseline" && isFinite(score) &&
+              (!bestBaseline || (m.lower ? score < bestBaseline.v[sel] : score > bestBaseline.v[sel]))) {
+            bestBaseline = r;
+          }
         });
         V.lead.textContent = "";
-        if (ours !== null && best !== null && best > 0 && (m.lower ? ours < best : ours > best)) {
-          var pct = Math.abs(ours / best - 1) * 100;
-          add(V.lead, el("b", null, (pct >= 10 ? pct.toFixed(0) : pct.toFixed(1)) + "%"),
-              document.createTextNode((m.lower ? "lower " : "higher ") + m.label + " than the best baseline"));
+        if (joint !== null && bestBaseline && bestBaseline.v[sel] > 0) {
+          var baseline = bestBaseline.v[sel];
+          var gain = (joint / baseline - 1) * (m.lower ? -100 : 100);
+          if (gain > 0) {
+            add(V.lead, el("b", null, gain.toFixed(gain >= 10 ? 0 : 1) + "%"),
+                document.createTextNode((m.lower ? " lower " : " higher ") + m.label + " for Joint than for " + bestBaseline.label));
+          }
         }
         var notes = V.B.notes.filter(function (s) { return /ADE|FDE/.test(s) ? /ADE|FDE/.test(m.label) : true; });
         V.note.textContent = notes.length ? notes.join(". ") + "." : "";
@@ -167,6 +177,7 @@
       metricBar.hidden = show;
       legend.style.visibility = show ? "hidden" : "";
       tBtn.setAttribute("aria-pressed", show ? "true" : "false");
+      tBtn.textContent = show ? "View as chart" : "View as table";
       hideTip();
     });
     draw(false);

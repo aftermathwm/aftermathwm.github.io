@@ -85,19 +85,19 @@ window.AFTERMATH_CONTENT = {
     },
     "numbers": {
       "heading": "Results",
-      "body": "Two out-of-distribution benchmarks: OOD Human (50 phone-recorded videos) and OOD Robot (50 I2RT YAM clips).",
+      "body": "Training on both human and robot actions raises DQS by 19% over human-only training on OOD Human. The same checkpoint nearly matches the robot specialist on OOD Robot.",
       "highlights": [
         {
-          "value": "29%",
-          "label": "higher DQS than state-of-the-art methods, OOD Human"
+          "value": "7/7",
+          "label": "metrics improved over the human-only model on OOD Human"
         },
         {
-          "value": "32%",
-          "label": "higher DQS than state-of-the-art methods, OOD Robot"
+          "value": "0.002",
+          "label": "DQS gap on OOD Robot (joint 0.514, robot-only 0.516)"
         },
         {
           "value": "4.6×",
-          "label": "fewer training epochs for comparable DQS, OOD Human"
+          "label": "fewer epochs for the human-only model to reach PointWorld’s peak DQS"
         },
         {
           "value": "5",
@@ -105,7 +105,7 @@ window.AFTERMATH_CONTENT = {
         }
       ],
       "table": {
-        "caption": "OOD Human, 50 videos",
+        "caption": "OOD Human, 50 phone-recorded videos",
         "columns": [
           "Method",
           "Obj. ADE ↓",
@@ -158,7 +158,17 @@ window.AFTERMATH_CONTENT = {
             "0.296"
           ],
           [
-            "Ours (MSE)",
+            "Doppel + TrackEverything",
+            "0.1057",
+            "0.2159",
+            "0.154",
+            "0.095",
+            "0.607",
+            "0.294",
+            "0.283"
+          ],
+          [
+            "AfterMath (MSE)",
             "0.0880",
             "0.2084",
             "0.139",
@@ -168,7 +178,7 @@ window.AFTERMATH_CONTENT = {
             "0.257"
           ],
           [
-            "Ours (D/V/A)",
+            "AfterMath (Human-only)",
             "0.0804",
             "0.1770",
             "0.275",
@@ -176,77 +186,87 @@ window.AFTERMATH_CONTENT = {
             "0.885",
             "0.471",
             "0.468"
+          ],
+          [
+            "AfterMath (Joint)",
+            "0.0765",
+            "0.1674",
+            "0.364",
+            "0.306",
+            "0.921",
+            "0.563",
+            "0.555"
           ]
         ],
         "bold": [
           [
-            5,
+            7,
             1
           ],
           [
-            5,
+            7,
             2
           ],
           [
-            5,
+            7,
             3
           ],
           [
-            5,
+            7,
             4
           ],
           [
-            5,
+            7,
             5
           ],
           [
-            5,
+            7,
             6
           ],
           [
-            5,
+            7,
             7
           ]
         ],
         "underline": [
           [
-            1,
+            6,
             1
           ],
           [
-            1,
+            6,
             2
           ],
           [
-            1,
+            6,
             3
           ],
           [
-            1,
+            6,
             4
           ],
           [
-            1,
+            6,
             5
           ],
           [
-            1,
-            7
+            6,
+            6
           ],
           [
-            3,
-            6
+            6,
+            7
           ]
         ],
         "rule_after": [
-          3
+          4
         ],
         "id": "ood_human",
         "note": "Bold best, underlined second. ADE and FDE in teacher geometry units."
       },
       "tables": [
         {
-          "caption": "OOD Human, 50 videos",
+          "caption": "OOD Human, 50 phone-recorded videos",
           "columns": [
             "Method",
             "Obj. ADE ↓",
@@ -299,7 +319,17 @@ window.AFTERMATH_CONTENT = {
               "0.296"
             ],
             [
-              "Ours (MSE)",
+              "Doppel + TrackEverything",
+              "0.1057",
+              "0.2159",
+              "0.154",
+              "0.095",
+              "0.607",
+              "0.294",
+              "0.283"
+            ],
+            [
+              "AfterMath (MSE)",
               "0.0880",
               "0.2084",
               "0.139",
@@ -309,7 +339,7 @@ window.AFTERMATH_CONTENT = {
               "0.257"
             ],
             [
-              "Ours (D/V/A)",
+              "AfterMath (Human-only)",
               "0.0804",
               "0.1770",
               "0.275",
@@ -317,76 +347,86 @@ window.AFTERMATH_CONTENT = {
               "0.885",
               "0.471",
               "0.468"
+            ],
+            [
+              "AfterMath (Joint)",
+              "0.0765",
+              "0.1674",
+              "0.364",
+              "0.306",
+              "0.921",
+              "0.563",
+              "0.555"
             ]
           ],
           "bold": [
             [
-              5,
+              7,
               1
             ],
             [
-              5,
+              7,
               2
             ],
             [
-              5,
+              7,
               3
             ],
             [
-              5,
+              7,
               4
             ],
             [
-              5,
+              7,
               5
             ],
             [
-              5,
+              7,
               6
             ],
             [
-              5,
+              7,
               7
             ]
           ],
           "underline": [
             [
-              1,
+              6,
               1
             ],
             [
-              1,
+              6,
               2
             ],
             [
-              1,
+              6,
               3
             ],
             [
-              1,
+              6,
               4
             ],
             [
-              1,
+              6,
               5
             ],
             [
-              1,
-              7
+              6,
+              6
             ],
             [
-              3,
-              6
+              6,
+              7
             ]
           ],
           "rule_after": [
-            3
+            4
           ],
           "id": "ood_human",
           "note": "Bold best, underlined second. ADE and FDE in teacher geometry units."
         },
         {
-          "caption": "OOD Robot, 50 clips",
+          "caption": "OOD Robot, 50 I2RT YAM clips",
           "columns": [
             "Method",
             "Obj. ADE ↓",
@@ -439,6 +479,16 @@ window.AFTERMATH_CONTENT = {
               "0.259"
             ],
             [
+              "Doppel + TrackEverything",
+              "0.0851",
+              "0.1792",
+              "0.273",
+              "0.220",
+              "0.826",
+              "0.426",
+              "0.444"
+            ],
+            [
               "PointWorld-L (released)",
               "0.0859",
               "0.1962",
@@ -459,7 +509,7 @@ window.AFTERMATH_CONTENT = {
               "0.090"
             ],
             [
-              "Ours (MSE)",
+              "AfterMath (MSE)",
               "0.0806",
               "0.1764",
               "0.206",
@@ -469,7 +519,7 @@ window.AFTERMATH_CONTENT = {
               "0.367"
             ],
             [
-              "Ours (D/V/A)",
+              "AfterMath (Robot-only)",
               "0.0759",
               "0.1720",
               "0.315",
@@ -477,71 +527,81 @@ window.AFTERMATH_CONTENT = {
               "0.972",
               "0.515",
               "0.516"
+            ],
+            [
+              "AfterMath (Joint)",
+              "0.0828",
+              "0.1806",
+              "0.307",
+              "0.259",
+              "0.966",
+              "0.533",
+              "0.514"
             ]
           ],
           "bold": [
             [
-              7,
+              8,
               1
             ],
             [
-              7,
+              8,
               2
             ],
             [
-              7,
+              8,
               3
             ],
             [
-              7,
-              4
-            ],
-            [
-              7,
+              8,
               5
             ],
             [
-              7,
-              6
+              8,
+              7
             ],
             [
-              7,
-              7
+              9,
+              4
+            ],
+            [
+              9,
+              6
             ]
           ],
           "underline": [
             [
-              1,
-              5
-            ],
-            [
-              1,
-              6
-            ],
-            [
-              1,
-              7
-            ],
-            [
-              6,
+              7,
               1
             ],
             [
-              6,
+              7,
               2
             ],
             [
-              6,
+              8,
+              4
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              9,
               3
             ],
             [
-              6,
-              4
+              9,
+              5
+            ],
+            [
+              9,
+              7
             ]
           ],
           "rule_after": [
-            3,
-            5
+            4,
+            6
           ],
           "id": "ood_robot",
           "note": "Bold best, underlined second. ADE and FDE in teacher geometry units. Released: public checkpoints, zero-shot."
@@ -611,7 +671,7 @@ window.AFTERMATH_CONTENT = {
       "width": 2000,
       "height": 1243,
       "caption": "OOD Human: DQS and object ADE over training epochs.",
-      "alt": "DQS and object ADE over training epochs for AfterMath, PointWorld and UniTAS on OOD Human."
+      "alt": "DQS and object ADE over training epochs for the human-only AfterMath model, PointWorld and UniTAS on OOD Human."
     }
   },
   "bibtex": "@inproceedings{ye2026aftermath,\n  title     = {AfterMath: Predicting 3D World Motion from Human and Robot Actions},\n  author    = {Ye, Suyu and Jangir, Yash and Shu, Tianmin and Bharadhwaj, Homanga},\n  booktitle = {PLACEHOLDER: under review},\n  year      = {2026}\n}"

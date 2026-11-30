@@ -124,7 +124,7 @@ a.pill.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
 .film-frame video { width: 100%; height: 100%; object-fit: cover; background: var(--stage); }
 .film-frame.glow { box-shadow: 0 0 0 1px var(--hair), var(--shadow); }
 .hero-summary { max-width: 68ch; margin-top: 24px; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.5; text-wrap: balance; }
-.hero-film { margin: 28px auto 0; }
+.hero-film { width: 94%; margin: 28px auto 0; }
 .hero-film figcaption { margin: 14px auto 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--ink-faint); }
 
 @media (min-width: 721px) and (min-height: 540px) {

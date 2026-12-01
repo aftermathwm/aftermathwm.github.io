@@ -3,7 +3,7 @@ window.AFTERMATH_MEDIA = {
     "src": "assets/videos/teaser-1080.mp4",
     "small": "assets/videos/teaser-720.mp4",
     "poster": "assets/posters/teaser.jpg",
-    "duration": 139.8
+    "duration": 144.0
   },
   "backdrop": {
     "src": "assets/videos/backdrop.mp4",

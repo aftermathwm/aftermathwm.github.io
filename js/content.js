@@ -28,7 +28,7 @@ window.AFTERMATH_CONTENT = {
   "links": [
     {
       "label": "Paper",
-      "href": null
+      "href": "assets/aftermath.pdf"
     },
     {
       "label": "Code",

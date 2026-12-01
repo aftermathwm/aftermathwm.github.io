@@ -28,7 +28,7 @@ window.AFTERMATH_CONTENT = {
   "links": [
     {
       "label": "Paper",
-      "href": "assets/aftermath.pdf"
+      "href": "https://www.alphaxiv.org/abs/2612.aftermath"
     },
     {
       "label": "Code",

@@ -4,18 +4,22 @@ window.AFTERMATH_CONTENT = {
   "authors": [
     {
       "name": "Suyu Ye",
+      "href": "https://suyuye.com/",
       "mark": "*"
     },
     {
       "name": "Yash Jangir",
+      "href": "https://offjangir.github.io/",
       "mark": "*"
     },
     {
       "name": "Tianmin Shu",
+      "href": "https://www.tshu.io/",
       "mark": ""
     },
     {
       "name": "Homanga Bharadhwaj",
+      "href": "https://homangab.github.io/",
       "mark": ""
     }
   ],
@@ -27,12 +31,16 @@ window.AFTERMATH_CONTENT = {
       "href": null
     },
     {
-      "label": "arXiv",
-      "href": null
+      "label": "Code",
+      "href": "https://github.com/aftermathwm/AfterMath"
     },
     {
-      "label": "Code",
-      "href": null
+      "label": "Model",
+      "href": "https://huggingface.co/MichaelYe/aftermath"
+    },
+    {
+      "label": "BibTeX",
+      "href": "#citation"
     }
   ],
   "tldr": "Given a single RGB view and the planned motion of a human hand or robot arm, AfterMath predicts dense 3D trajectories for points throughout the scene.",
@@ -674,5 +682,5 @@ window.AFTERMATH_CONTENT = {
       "alt": "DQS and object ADE over training epochs for the human-only AfterMath model, PointWorld and UniTAS on OOD Human."
     }
   },
-  "bibtex": "@inproceedings{ye2026aftermath,\n  title     = {AfterMath: Predicting 3D World Motion from Human and Robot Actions},\n  author    = {Ye, Suyu and Jangir, Yash and Shu, Tianmin and Bharadhwaj, Homanga},\n  booktitle = {PLACEHOLDER: under review},\n  year      = {2026}\n}"
+  "bibtex": "@misc{ye2026aftermath,\n  title  = {AfterMath: Predicting 3D World Motion from Human and Robot Actions},\n  author = {Ye, Suyu and Jangir, Yash and Shu, Tianmin and Bharadhwaj, Homanga},\n  year   = {2026}\n}"
 };

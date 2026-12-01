@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/diagrams/charts.css">
 <link rel="stylesheet" href="css/diagrams/counterfactual.css">
 <link rel="stylesheet" href="css/diagrams/downstream.css">
+<link rel="stylesheet" href="css/robots.css">
 <link rel="stylesheet" href="css/diagrams/results.css">
 </head>
 <body>
@@ -80,7 +81,6 @@
                  aria-label="AfterMath film: validation and OOD clips as 3D point clouds with the predicted object motion drawn as tracks, then the method, comparisons, results, counterfactuals and robot experiments"></video>
           <div class="pending" data-teaser-pending><b>Film</b><span>Coming soon</span></div>
         </div>
-        <figcaption>Validation and OOD clips. Hand and robot motion observed; object tracks predicted.</figcaption>
       </figure>
     </div>
 
@@ -193,6 +193,19 @@
         <div class="pending"><b>Gesture to robot</b><span>Coming soon</span></div>
         <figcaption hidden></figcaption>
       </figure>
+      <div class="robots" aria-labelledby="robots-label">
+        <div class="robots-head">
+          <p class="panel-label" id="robots-label">Dexmate robot &middot; 4&times; speed</p>
+          <p class="robots-hint">Hover over a clip to enlarge it</p>
+        </div>
+        <div class="robots-grid">
+          <figure class="robot-tile" tabindex="0"><video muted loop playsinline preload="none" loading="lazy" disablepictureinpicture tabindex="-1" poster="assets/videos/dexmate/microwave.jpg" data-src="assets/videos/dexmate/microwave.mp4" data-autoplay="1" data-plain aria-label="The robot closes a microwave door"></video></figure>
+          <figure class="robot-tile" tabindex="0"><video muted loop playsinline preload="none" loading="lazy" disablepictureinpicture tabindex="-1" poster="assets/videos/dexmate/hook.jpg" data-src="assets/videos/dexmate/hook.mp4" data-autoplay="1" data-plain aria-label="The robot reaches for a hook on a wall panel"></video></figure>
+          <figure class="robot-tile" tabindex="0"><video muted loop playsinline preload="none" loading="lazy" disablepictureinpicture tabindex="-1" poster="assets/videos/dexmate/glass.jpg" data-src="assets/videos/dexmate/glass.mp4" data-autoplay="1" data-plain aria-label="The robot works at a glass on a desk"></video></figure>
+          <figure class="robot-tile" tabindex="0"><video muted loop playsinline preload="none" loading="lazy" disablepictureinpicture tabindex="-1" poster="assets/videos/dexmate/phone.jpg" data-src="assets/videos/dexmate/phone.mp4" data-autoplay="1" data-plain aria-label="The robot picks up a phone handset"></video></figure>
+          <figure class="robot-tile" tabindex="0"><video muted loop playsinline preload="none" loading="lazy" disablepictureinpicture tabindex="-1" poster="assets/videos/dexmate/cloth.jpg" data-src="assets/videos/dexmate/cloth.mp4" data-autoplay="1" data-plain aria-label="The robot pulls a cloth across a table"></video></figure>
+        </div>
+      </div>
     </section>
 
     <section id="method">
@@ -229,7 +242,7 @@
     <section id="data">
       <div class="section-head">
         <div><h2 data-heading="data">Data</h2></div>
-        <div class="lead" data-body="data"><p>Four human datasets and five robot datasets.</p></div>
+        <div class="lead" data-body="data"></div>
       </div>
       <figure class="figure" data-figure="dataset">
         <div class="pending"><b>Datasets</b><span>Coming soon</span></div>
@@ -240,7 +253,7 @@
     <section id="numbers">
       <div class="section-head">
         <div><h2 data-heading="numbers">Results in numbers</h2></div>
-        <div class="lead" data-body="numbers"><p>Training on both human and robot actions raises DQS by 19% over human-only training on OOD Human. The same checkpoint nearly matches the robot specialist on OOD Robot.</p></div>
+        <div class="lead" data-body="numbers"><p>Training on both human and robot actions raises DQS by 19% over human-only training on OOD Human.</p></div>
       </div>
       <ul class="highlights" data-highlights hidden></ul>
       <div class="tables" data-table="all">
@@ -305,5 +318,6 @@
 <script defer src="js/diagrams/downstream.js"></script>
 <script defer src="js/diagrams/results.js"></script>
 <script defer src="js/diagrams/mount.js"></script>
+<script defer src="js/robots.js"></script>
 </body>
 </html>

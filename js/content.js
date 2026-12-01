@@ -89,11 +89,11 @@ window.AFTERMATH_CONTENT = {
     },
     "data": {
       "heading": "Data",
-      "body": "Four human datasets and five robot datasets."
+      "body": ""
     },
     "numbers": {
       "heading": "Results",
-      "body": "Training on both human and robot actions raises DQS by 19% over human-only training on OOD Human. The same checkpoint nearly matches the robot specialist on OOD Robot.",
+      "body": "Training on both human and robot actions raises DQS by 19% over human-only training on OOD Human.",
       "highlights": [
         {
           "value": "7/7",
@@ -612,7 +612,7 @@ window.AFTERMATH_CONTENT = {
             6
           ],
           "id": "ood_robot",
-          "note": "Bold best, underlined second. ADE and FDE in teacher geometry units. Released: public checkpoints, zero-shot."
+          "note": "Bold best, underlined second. ADE and FDE in teacher geometry units."
         }
       ]
     },

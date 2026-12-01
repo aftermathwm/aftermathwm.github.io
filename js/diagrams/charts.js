@@ -5,7 +5,7 @@
 
   var GROUPS = [
     { id: "human", title: "Human", noun: "human", items: [
-      { key: "SSv2", name: "SSv2", clips: 10293, emb: "", media: null, c: 1 },
+      { key: "SSv2", name: "SSv2", clips: 10293, emb: "", media: "SSv2", c: 1 },
       { key: "GigaHands", name: "GigaHands", clips: 3381, emb: "", media: "GigaHands", c: 2 },
       { key: "Action100M", name: "Action100M", clips: 3063, emb: "", media: null, c: 3 },
       { key: "OakInk1", name: "OakInk", clips: 1343, emb: "", media: "OakInk", c: 4 }

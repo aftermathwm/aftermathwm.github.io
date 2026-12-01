@@ -16,8 +16,7 @@
       caption: "One forward pass, no iterative sampling." },
     { label: "Heads", ms: 2000,
       caption: "A refiner, then displacement, velocity and acceleration heads." },
-    { label: "Tracks", ms: 3600,
-      caption: "Displacements added to the first-frame points." }
+    { label: "Tracks", ms: 3600 }
   ];
 
   function el(tag, cls, html) {
@@ -257,7 +256,7 @@
       for (var b = 0; b < stepBtns.length; b++) {
         if (k === b + 1) { stepBtns[b].setAttribute("aria-current", "step"); } else { stepBtns[b].removeAttribute("aria-current"); }
       }
-      caption.textContent = k > 0 ? STAGES[k - 1].caption : OVERVIEW;
+      caption.textContent = (k > 0 && STAGES[k - 1].caption) || OVERVIEW;
     }
     function label() {
       playBtn.textContent = running ? "Pause" : (played && stage === 0 ? "Replay" : "Play");

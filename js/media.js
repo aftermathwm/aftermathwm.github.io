@@ -195,6 +195,22 @@ window.AFTERMATH_MEDIA = {
       "poster": "assets/posters/human_validation_06.jpg"
     },
     {
+      "id": "human_validation_07",
+      "group": "human-val",
+      "dataset": "SSv2",
+      "split": "Human validation",
+      "src": "assets/videos/human_validation_07.mp4",
+      "poster": "assets/posters/human_validation_07.jpg"
+    },
+    {
+      "id": "human_validation_08",
+      "group": "human-val",
+      "dataset": "SSv2",
+      "split": "Human validation",
+      "src": "assets/videos/human_validation_08.mp4",
+      "poster": "assets/posters/human_validation_08.jpg"
+    },
+    {
       "id": "ood_human_10",
       "group": "ood-human",
       "dataset": "OOD Human",

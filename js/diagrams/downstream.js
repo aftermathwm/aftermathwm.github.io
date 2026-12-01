@@ -128,13 +128,10 @@
     key.appendChild(keyMotion);
     key.appendChild(keyExchange);
 
-    var note = el("p", "amd-ds-note");
-
     root.appendChild(tabs);
     root.appendChild(panels);
     root.appendChild(bar);
     root.appendChild(key);
-    root.appendChild(note);
 
     function task() { return TASKS[current]; }
 
@@ -179,7 +176,6 @@
         track.appendChild(x);
       }
       keyExchange.hidden = !t.exchange;
-      note.textContent = "Panels aligned by progress, not clock time. Robot footage " + t.speed + "×.";
     }
 
     function setSources() {

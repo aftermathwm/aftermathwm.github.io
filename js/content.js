@@ -28,7 +28,7 @@ window.AFTERMATH_CONTENT = {
   "links": [
     {
       "label": "Paper",
-      "href": "https://www.alphaxiv.org/abs/2612.aftermath"
+      "href": "https://arxiv.org/abs/2612.04328"
     },
     {
       "label": "Code",
@@ -682,5 +682,5 @@ window.AFTERMATH_CONTENT = {
       "alt": "DQS and object ADE over training epochs for the human-only AfterMath model, PointWorld and UniTAS on OOD Human."
     }
   },
-  "bibtex": "@misc{ye2026aftermath,\n  title  = {AfterMath: Predicting 3D World Motion from Human and Robot Actions},\n  author = {Ye, Suyu and Jangir, Yash and Shu, Tianmin and Bharadhwaj, Homanga},\n  year   = {2026}\n}"
+  "bibtex": "@misc{ye2026aftermathpredicting3dworld,\n      title={AfterMath: Predicting 3D World Motion from Human and Robot Actions},\n      author={Suyu Ye and Yash Jangir and Tianmin Shu and Homanga Bharadhwaj},\n      year={2026},\n      eprint={2612.04328},\n      archivePrefix={arXiv},\n      primaryClass={cs.CV},\n      url={https://arxiv.org/abs/2612.04328},\n}"
 };

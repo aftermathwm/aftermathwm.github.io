@@ -149,7 +149,7 @@ a.pill.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
 .pending b { font: 600 10.5px/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-dim); }
 .film-frame > .pending, .frame > .pending, .viewer-stage > .pending { position: absolute; inset: 0; min-height: 0; border: 0; border-radius: 0; }
 
-main > section { padding: 104px 0 0; }
+main > section { padding: 116px 0 0; }
 .section-head { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 20px 56px; align-items: start; margin-bottom: 32px; }
 .section-head h2 { font-size: clamp(36px, 4vw, 56px); line-height: 1.05; }
 .section-head .lead { padding-top: 0.55em; }
@@ -305,7 +305,7 @@ main > section { padding: 104px 0 0; }
   .section-head { grid-template-columns: 1fr; gap: 8px; margin-bottom: 22px; }
   .section-head .lead { padding-top: 0; }
   .hero-text::before, .section-head::before { inset: -24px -16px; }
-  main > section { padding-top: 76px; }
+  main > section { padding-top: 84px; }
   .io { grid-template-columns: 1fr; gap: 10px; }
   .io .join { padding: 2px 0; }
   .io .join::before, .io .join::after { display: none; }

@@ -682,5 +682,5 @@ window.AFTERMATH_CONTENT = {
       "alt": "DQS and object ADE over training epochs for the human-only AfterMath model, PointWorld and UniTAS on OOD Human."
     }
   },
-  "bibtex": "@misc{ye2026aftermathpredicting3dworld,\n      title={AfterMath: Predicting 3D World Motion from Human and Robot Actions},\n      author={Suyu Ye and Yash Jangir and Tianmin Shu and Homanga Bharadhwaj},\n      year={2026},\n      eprint={2612.04328},\n      archivePrefix={arXiv},\n      primaryClass={cs.CV},\n      url={https://arxiv.org/abs/2612.04328},\n}"
+  "bibtex": "@article{ye2026aftermath,\n  title={AfterMath: Predicting 3D World Motion from Human and Robot Actions},\n  author={Ye, Suyu and Jangir, Yash and Shu, Tianmin and Bharadhwaj, Homanga},\n  journal={arXiv preprint arXiv:2612.04328},\n  year={2026}\n}"
 };
